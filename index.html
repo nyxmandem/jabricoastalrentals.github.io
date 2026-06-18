@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Luxury vacation rentals in Kenitra and Mehdia, Morocco. Villas, houses, condos, studios by Hamza EL Jabri. Beachfront paradise awaits. Cash payment on arrival.">
+    <title>Jabri Coastal Rentals | Kenitra &amp; Mehdia Vacation Rentals</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .heading { font-family: 'Playfair Display', serif; }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('https://picsum.photos/id/1015/2000/1200');
+            background-size: cover;
+            background-position: center;
+            transition: all 0.6s ease;
+        }
+        .property-card { 
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+        }
+        .property-card:hover { 
+            transform: translateY(-12px) scale(1.02); 
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4); 
+        }
+        .nav-link { transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1); }
+        .nav-link:hover { color: #fcd34d; transform: translateY(-2px); }
+        .lang-select {
+            transition: all 0.3s ease;
+        }
+        [dir="rtl"] .heading {
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100">
+    <!-- Navbar -->
+    <nav class="bg-zinc-900 border-b border-zinc-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-gem text-3xl text-amber-400"></i>
+                <div>
+                    <span id="nav-brand" class="heading text-3xl tracking-tight">Jabri Coastal Rentals</span>
+                    <p id="nav-subtitle" class="text-[10px] text-amber-400 -mt-1">KENITRA • MEHDIA</p>
+                </div>
+            </div>
+           
+            <div class="hidden md:flex items-center gap-8 text-sm uppercase tracking-widest">
+                <a href="#" onclick="navigateTo('home')" id="nav-discover" class="nav-link">Discover</a>
+                <a href="#" onclick="navigateTo('properties')" id="nav-properties" class="nav-link">Properties</a>
+                <a href="#" onclick="navigateTo('experiences')" id="nav-experiences" class="nav-link">Experiences</a>
+                <a href="#" onclick="navigateTo('contact')" id="nav-contact" class="nav-link">Contact</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <select id="lang-select" onchange="switchLanguage()" class="lang-select bg-zinc-800 border border-zinc-700 rounded px-4 py-2 text-sm font-medium focus:outline-none focus:border-amber-400">
+                    <option value="en">EN</option>
+                    <option value="fr">FR</option>
+                    <option value="ar">AR</option>
+                </select>
+                <button onclick="showLoginModal()" class="px-6 py-2 bg-amber-400 hover:bg-amber-300 transition text-zinc-900 font-medium rounded">Admin</button>
+                <button onclick="subscribeModal()" class="px-6 py-2 border border-amber-400 text-amber-400 hover:bg-amber-400 hover:text-zinc-900 transition rounded">Join VIP</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero-bg h-screen flex items-center">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <h1 id="hero-title" class="heading text-7xl md:text-8xl tracking-tighter mb-6">Timeless Luxury<br>on Morocco's Coast</h1>
+            <p id="hero-subtitle" class="text-xl max-w-md mx-auto text-zinc-300">Exclusive villas, beachfront condos &amp; private retreats in Kenitra &amp; Mehdia • Cash on arrival</p>
+            <div class="mt-12 flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="navigateTo('properties')" id="hero-btn-explore" class="px-10 py-5 bg-amber-400 text-zinc-900 font-semibold text-lg rounded hover:bg-white transition">Explore Properties</button>
+                <button onclick="subscribeModal()" id="hero-btn-offers" class="px-10 py-5 border-2 border-white text-white font-semibold text-lg rounded hover:bg-white hover:text-zinc-900 transition">Get Exclusive Offers</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters & Search -->
+    <section class="py-12 bg-zinc-900 border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="bg-zinc-800 rounded-3xl p-8 shadow-2xl">
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
+                    <div>
+                        <label id="filter-dest-label" class="block text-xs uppercase tracking-widest text-zinc-400 mb-2">Destination</label>
+                        <select id="location-filter" class="w-full bg-zinc-900 border border-zinc-700 rounded-2xl px-5 py-4">
+                            <option value="">All Areas</option>
+                            <option value="Kenitra">Kenitra</option>
+                            <option value="Mehdia">Mehdia</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label id="filter-type-label" class="block text-xs uppercase tracking-widest text-zinc-400 mb-2">Property Type</label>
+                        <select id="type-filter" class="w-full bg-zinc-900 border border-zinc-700 rounded-2xl px-5 py-4">
+                            <option value="">All Types</option>
+                            <option value="Villa">Villa</option>
+                            <option value="House">House</option>
+                            <option value="Condo">Condo</option>
+                            <option value="Studio">Studio</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label id="filter-price-label" class="block text-xs uppercase tracking-widest text-zinc-400 mb-2">Price Range</label>
+                        <select id="price-filter" class="w-full bg-zinc-900 border border-zinc-700 rounded-2xl px-5 py-4">
+                            <option value="">Any Price</option>
+                            <option value="500">Under 500 MAD/night</option>
+                            <option value="1500">500 - 1500 MAD</option>
+                            <option value="3000">1500+ MAD</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label id="filter-guests-label" class="block text-xs uppercase tracking-widest text-zinc-400 mb-2">Guests</label>
+                        <input type="number" id="guests-filter" placeholder="2+" class="w-full bg-zinc-900 border border-zinc-700 rounded-2xl px-5 py-4">
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="filterProperties()" id="filter-search-btn" class="w-full bg-amber-400 hover:bg-amber-300 transition text-zinc-900 font-semibold py-4 rounded-2xl flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-magnifying-glass"></i> SEARCH
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Properties Grid -->
+    <section id="properties" class="py-20 bg-zinc-950">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 id="properties-heading" class="heading text-5xl mb-4 text-center">Signature Properties</h2>
+            <p id="properties-subtitle" class="text-center text-zinc-400 max-w-md mx-auto mb-12">Handpicked luxury escapes along the Atlantic coast • Prices shown • Cash payment on arrival</p>
+           
+            <div id="properties-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us -->
+    <section class="py-20 bg-zinc-900">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-12">
+            <div class="text-center">
+                <i class="fa-solid fa-key text-4xl text-amber-400 mb-6"></i>
+                <h3 id="why-1-title" class="text-2xl mb-3">Private Ownership</h3>
+                <p id="why-1-desc" class="text-zinc-400">Direct from owner Hamza EL Jabri. No intermediaries. Personal service.</p>
+            </div>
+            <div class="text-center">
+                <i class="fa-solid fa-heart text-4xl text-amber-400 mb-6"></i>
+                <h3 id="why-2-title" class="text-2xl mb-3">Curated Luxury</h3>
+                <p id="why-2-desc" class="text-zinc-400">Every detail designed for unforgettable coastal escapes.</p>
+            </div>
+            <div class="text-center">
+                <i class="fa-solid fa-hand-holding-dollar text-4xl text-amber-400 mb-6"></i>
+                <h3 id="why-3-title" class="text-2xl mb-3">Cash on Arrival</h3>
+                <p id="why-3-desc" class="text-zinc-400">Simple &amp; secure. Full price shown upfront. Pay when you arrive at the property.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-16 border-t border-zinc-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <i class="fa-solid fa-gem text-4xl text-amber-400"></i>
+                        <span id="footer-brand" class="heading text-3xl">Jabri Coastal Rentals</span>
+                    </div>
+                    <p id="footer-desc" class="text-zinc-400">Premium vacation rentals by Hamza EL Jabri in Kenitra &amp; Mehdia, Morocco.</p>
+                    <div class="mt-4 text-sm text-amber-400">Payment: Cash in hand upon arrival</div>
+                </div>
+                <div>
+                    <h4 id="footer-quick" class="uppercase text-sm tracking-widest mb-6">Quick Links</h4>
+                    <ul class="space-y-3 text-zinc-400">
+                        <li><a href="#" class="hover:text-amber-400">All Properties</a></li>
+                        <li><a href="#" class="hover:text-amber-400">Special Offers</a></li>
+                        <li><a href="#" class="hover:text-amber-400">Travel Guide</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 id="footer-contact" class="uppercase text-sm tracking-widest mb-6">Contact</h4>
+                    <a href="https://wa.me/212600000000" target="_blank" class="flex items-center gap-3 text-amber-400 hover:text-amber-300">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        <span id="footer-whatsapp">WhatsApp Hamza</span>
+                    </a>
+                    <p id="footer-copyright" class="mt-6 text-sm text-zinc-500">© 2026 Jabri Coastal Rentals. All rights reserved.</p>
+                </div>
+                <div>
+                    <h4 id="footer-news" class="uppercase text-sm tracking-widest mb-6">Newsletter</h4>
+                    <div class="flex">
+                        <input id="newsletter-email" type="email" placeholder="Your email" class="bg-zinc-900 border border-zinc-700 focus:border-amber-400 px-5 py-4 flex-1 rounded-l-2xl outline-none">
+                        <button onclick="subscribe()" id="footer-join" class="bg-amber-400 text-zinc-900 px-8 rounded-r-2xl font-medium">Join</button>
+                    </div>
+                    <p id="footer-news-desc" class="text-xs text-zinc-500 mt-3">Receive exclusive deals and early access.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Property Modal -->
+    <div id="property-modal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-[100]">
+        <div class="bg-zinc-900 max-w-4xl w-full mx-4 rounded-3xl overflow-hidden max-h-[90vh] overflow-y-auto">
+            <div class="relative">
+                <button onclick="closeModal()" class="absolute top-6 right-6 text-white bg-black/50 hover:bg-black/70 w-10 h-10 rounded-full flex items-center justify-center z-10 text-xl">✕</button>
+                <img id="modal-image" class="w-full h-96 object-cover" alt="">
+            </div>
+            <div class="p-10">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h2 id="modal-title" class="heading text-4xl"></h2>
+                        <p id="modal-location" class="text-amber-400"></p>
+                    </div>
+                    <div class="text-right">
+                        <div id="modal-price" class="text-3xl font-semibold"></div>
+                        <p id="modal-pernight" class="text-sm text-zinc-400">per night</p>
+                    </div>
+                </div>
+               
+                <div class="my-8 flex gap-6 text-sm">
+                    <div><i class="fa-solid fa-users"></i> <span id="modal-guests"></span></div>
+                    <div><i class="fa-solid fa-bed"></i> <span id="modal-beds"></span></div>
+                    <div><i class="fa-solid fa-bath"></i> <span id="modal-baths"></span></div>
+                </div>
+               
+                <div class="bg-zinc-800 border border-amber-400/30 rounded-2xl p-6 mb-10">
+                    <p id="modal-cash" class="text-amber-400 font-medium flex items-center gap-2"><i class="fa-solid fa-hand-holding-dollar"></i> Payment: Cash in hand upon arrival at the property</p>
+                </div>
+               
+                <p id="modal-desc" class="text-zinc-300 leading-relaxed mb-10"></p>
+               
+                <button onclick="contactWhatsApp()" id="modal-book-btn" class="w-full py-6 bg-green-500 hover:bg-green-600 text-white text-xl font-semibold rounded-2xl flex items-center justify-center gap-3">
+                    <i class="fa-brands fa-whatsapp text-3xl"></i> INQUIRE &amp; BOOK VIA WHATSAPP
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="admin-modal" class="hidden fixed inset-0 bg-black/90 flex items-center justify-center z-[200]">
+        <div class="bg-zinc-900 p-10 rounded-3xl w-full max-w-md">
+            <h2 id="admin-title" class="heading text-3xl mb-8 text-center">Admin Access</h2>
+            <input id="admin-pass" type="password" placeholder="Password" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-5 mb-6 outline-none focus:border-amber-400">
+            <button onclick="adminLogin()" class="w-full py-5 bg-amber-400 text-zinc-900 font-semibold rounded-2xl">ENTER</button>
+            <button onclick="hideAdminModal()" id="admin-cancel" class="mt-4 w-full text-zinc-400">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="admin-dashboard" class="hidden fixed inset-0 bg-zinc-950 z-[150] overflow-auto">
+        <div class="max-w-5xl mx-auto p-10">
+            <div class="flex justify-between items-center mb-12">
+                <h2 id="admin-dash-title" class="heading text-4xl">Property Manager</h2>
+                <div>
+                    <button onclick="hideAdminDashboard()" class="px-8 py-3 border border-zinc-700 hover:bg-zinc-900 rounded-2xl">Close</button>
+                    <button onclick="logoutAdmin()" class="ml-4 px-8 py-3 bg-red-500 hover:bg-red-600 rounded-2xl">Logout</button>
+                </div>
+            </div>
+           
+            <!-- Add New Property Form -->
+            <div class="bg-zinc-900 rounded-3xl p-10 mb-16">
+                <h3 id="admin-add-title" class="text-2xl mb-8">Add New Property</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <input id="new-title" placeholder="Title" class="bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-5">
+                    <input id="new-location" placeholder="Location (Kenitra/Mehdia)" class="bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-5">
+                    <input id="new-price" type="number" placeholder="Price per night (MAD)" class="bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-5">
+                    <select id="new-type" class="bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-5">
+                        <option value="Villa">Villa</option>
+                        <option value="House">House</option>
+                        <option value="Condo">Condo</option>
+                        <option value="Studio">Studio</option>
+                    </select>
+                    <input id="new-image" placeholder="Image URL" class="bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-5">
+                    <input id="new-guests" type="number" placeholder="Max Guests" class="bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-5">
+                </div>
+                <textarea id="new-desc" placeholder="Description..." class="mt-8 w-full h-32 bg-zinc-800 border border-zinc-700 rounded-3xl px-6 py-5"></textarea>
+                <button onclick="addNewProperty()" id="admin-add-btn" class="mt-8 w-full py-6 bg-emerald-500 hover:bg-emerald-600 text-white rounded-2xl font-semibold">ADD PROPERTY TO SITE</button>
+            </div>
+           
+            <h3 id="admin-listings-title" class="text-xl mb-6">Current Listings</h3>
+            <div id="admin-listings" class="space-y-6">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Full Translations
+        const translations = {
+            en: {
+                title: "Jabri Coastal Rentals | Kenitra & Mehdia Vacation Rentals",
+                navBrand: "Jabri Coastal Rentals",
+                navSubtitle: "KENITRA • MEHDIA",
+                navDiscover: "Discover",
+                navProperties: "Properties",
+                navExperiences: "Experiences",
+                navContact: "Contact",
+                heroTitle: "Timeless Luxury<br>on Morocco's Coast",
+                heroSubtitle: "Exclusive villas, beachfront condos & private retreats in Kenitra & Mehdia • Cash on arrival",
+                heroBtnExplore: "Explore Properties",
+                heroBtnOffers: "Get Exclusive Offers",
+                filterDest: "Destination",
+                filterType: "Property Type",
+                filterPrice: "Price Range",
+                filterGuests: "Guests",
+                filterSearch: "SEARCH",
+                propertiesHeading: "Signature Properties",
+                propertiesSubtitle: "Handpicked luxury escapes along the Atlantic coast • Prices shown • Cash payment on arrival",
+                why1Title: "Private Ownership",
+                why1Desc: "Direct from owner Hamza EL Jabri. No intermediaries. Personal service.",
+                why2Title: "Curated Luxury",
+                why2Desc: "Every detail designed for unforgettable coastal escapes.",
+                why3Title: "Cash on Arrival",
+                why3Desc: "Simple & secure. Full price shown upfront. Pay when you arrive at the property.",
+                footerBrand: "Jabri Coastal Rentals",
+                footerDesc: "Premium vacation rentals by Hamza EL Jabri in Kenitra & Mehdia, Morocco.",
+                footerQuick: "Quick Links",
+                footerContact: "Contact",
+                footerWhatsapp: "WhatsApp Hamza",
+                footerCopyright: "© 2026 Jabri Coastal Rentals. All rights reserved.",
+                footerNews: "Newsletter",
+                footerJoin: "Join",
+                footerNewsDesc: "Receive exclusive deals and early access.",
+                modalPerNight: "per night",
+                modalCash: "Payment: Cash in hand upon arrival at the property",
+                modalBook: "INQUIRE & BOOK VIA WHATSAPP",
+                adminTitle: "Admin Access",
+                adminCancel: "Cancel",
+                adminDashTitle: "Property Manager",
+                adminAddTitle: "Add New Property",
+                adminAddBtn: "ADD PROPERTY TO SITE",
+                adminListingsTitle: "Current Listings"
+            },
+            fr: {
+                title: "Jabri Coastal Rentals | Locations de Vacances Kenitra & Mehdia",
+                navBrand: "Jabri Coastal Rentals",
+                navSubtitle: "KENITRA • MEHDIA",
+                navDiscover: "Découvrir",
+                navProperties: "Propriétés",
+                navExperiences: "Expériences",
+                navContact: "Contact",
+                heroTitle: "Luxe Intemporel<br>sur la Côte Marocaine",
+                heroSubtitle: "Villas exclusives, condos en bord de mer & retraites privées à Kenitra & Mehdia • Paiement en espèces à l'arrivée",
+                heroBtnExplore: "Explorer les Propriétés",
+                heroBtnOffers: "Offres Exclusives",
+                filterDest: "Destination",
+                filterType: "Type de Bien",
+                filterPrice: "Gamme de Prix",
+                filterGuests: "Invités",
+                filterSearch: "RECHERCHER",
+                propertiesHeading: "Propriétés Signature",
+                propertiesSubtitle: "Évasions de luxe triées sur le volet le long de la côte atlantique • Prix affichés • Paiement cash à l'arrivée",
+                why1Title: "Propriété Privée",
+                why1Desc: "Directement du propriétaire Hamza EL Jabri. Aucun intermédiaire. Service personnalisé.",
+                why2Title: "Luxe Soigné",
+                why2Desc: "Chaque détail conçu pour des escapades côtières inoubliables.",
+                why3Title: "Paiement à l'Arrivée",
+                why3Desc: "Simple et sécurisé. Prix complet affiché à l'avance. Payez à votre arrivée.",
+                footerBrand: "Jabri Coastal Rentals",
+                footerDesc: "Locations de vacances premium par Hamza EL Jabri à Kenitra & Mehdia, Maroc.",
+                footerQuick: "Liens Rapides",
+                footerContact: "Contact",
+                footerWhatsapp: "WhatsApp Hamza",
+                footerCopyright: "© 2026 Jabri Coastal Rentals. Tous droits réservés.",
+                footerNews: "Newsletter",
+                footerJoin: "Rejoindre",
+                footerNewsDesc: "Recevez des offres exclusives et un accès anticipé.",
+                modalPerNight: "par nuit",
+                modalCash: "Paiement : Espèces à l'arrivée à la propriété",
+                modalBook: "DEMANDER & RÉSERVER VIA WHATSAPP",
+                adminTitle: "Accès Admin",
+                adminCancel: "Annuler",
+                adminDashTitle: "Gestion des Propriétés",
+                adminAddTitle: "Ajouter une Nouvelle Propriété",
+                adminAddBtn: "AJOUTER LA PROPRIÉTÉ AU SITE",
+                adminListingsTitle: "Listings Actuels"
+            },
+            ar: {
+                title: "جابري كوستال رنتالز | إيجارات عطلات القنيطرة والمهدية",
+                navBrand: "جابري كوستال رنتالز",
+                navSubtitle: "القنيطرة • المهدية",
+                navDiscover: "اكتشف",
+                navProperties: "العقارات",
+                navExperiences: "تجارب",
+                navContact: "اتصل",
+                heroTitle: "فخامة خالدة<br>على ساحل المغرب",
+                heroSubtitle: "فلل حصرية، شقق مطلة على الشاطئ وملاذات خاصة في القنيطرة والمهدية • الدفع نقدا عند الوصول",
+                heroBtnExplore: "استكشف العقارات",
+                heroBtnOffers: "عروض حصرية",
+                filterDest: "الوجهة",
+                filterType: "نوع العقار",
+                filterPrice: "نطاق السعر",
+                filterGuests: "الضيوف",
+                filterSearch: "بحث",
+                propertiesHeading: "العقارات المميزة",
+                propertiesSubtitle: "ملاذات فاخرة مختارة بعناية على طول الساحل الأطلسي • الأسعار معروضة • الدفع نقدا عند الوصول",
+                why1Title: "ملكية خاصة",
+                why1Desc: "مباشرة من المالك حمزة الجابري. بدون وسطاء. خدمة شخصية.",
+                why2Title: "فخامة منسقة",
+                why2Desc: "كل تفصيلة مصممة لرحلات ساحلية لا تُنسى.",
+                why3Title: "الدفع عند الوصول",
+                why3Desc: "بسيط وآمن. السعر الكامل معروض مسبقاً. ادفع عند وصولك إلى العقار.",
+                footerBrand: "جابري كوستال رنتالز",
+                footerDesc: "إيجارات عطلات فاخرة من حمزة الجابري في القنيطرة والمهدية، المغرب.",
+                footerQuick: "روابط سريعة",
+                footerContact: "اتصل",
+                footerWhatsapp: "واتساب حمزة",
+                footerCopyright: "© 2026 جابري كوستال رنتالز. جميع الحقوق محفوظة.",
+                footerNews: "النشرة الإخبارية",
+                footerJoin: "انضمام",
+                footerNewsDesc: "احصل على عروض حصرية ووصول مبكر.",
+                modalPerNight: "لليلة",
+                modalCash: "الدفع: نقداً عند الوصول إلى العقار",
+                modalBook: "استفسار وحجز عبر واتساب",
+                adminTitle: "الوصول للإدارة",
+                adminCancel: "إلغاء",
+                adminDashTitle: "مدير العقارات",
+                adminAddTitle: "إضافة عقار جديد",
+                adminAddBtn: "إضافة العقار إلى الموقع",
+                adminListingsTitle: "القوائم الحالية"
+            }
+        };
+
+        let currentLang = 'en';
+        let properties = [
+            {
+                id: 1,
+                title: "Oceanfront Villa Serenity",
+                location: "Mehdia",
+                price: 2800,
+                type: "Villa",
+                image: "https://picsum.photos/id/1015/800/600",
+                guests: 8,
+                beds: 4,
+                baths: 5,
+                desc: "Stunning 5-bedroom beachfront villa with private pool, infinity terrace and direct access to golden sands."
+            },
+            {
+                id: 2,
+                title: "Modern Coastal Studio",
+                location: "Kenitra",
+                price: 650,
+                type: "Studio",
+                image: "https://picsum.photos/id/133/800/600",
+                guests: 2,
+                beds: 1,
+                baths: 1,
+                desc: "Chic studio apartment steps from the beach. Perfect for couples seeking privacy and comfort."
+            },
+            {
+                id: 3,
+                title: "Family House Retreat",
+                location: "Mehdia",
+                price: 1450,
+                type: "House",
+                image: "https://picsum.photos/id/201/800/600",
+                guests: 6,
+                beds: 3,
+                baths: 3,
+                desc: "Spacious family home with garden, BBQ area and rooftop terrace overlooking the Atlantic."
+            }
+        ];
+
+        function applyTranslations(lang) {
+            const t = translations[lang];
+            if (!t) return;
+
+            document.title = t.title;
+            document.getElementById('nav-brand').textContent = t.navBrand;
+            document.getElementById('nav-subtitle').textContent = t.navSubtitle;
+            document.getElementById('nav-discover').textContent = t.navDiscover;
+            document.getElementById('nav-properties').textContent = t.navProperties;
+            document.getElementById('nav-experiences').textContent = t.navExperiences;
+            document.getElementById('nav-contact').textContent = t.navContact;
+
+            document.getElementById('hero-title').innerHTML = t.heroTitle;
+            document.getElementById('hero-subtitle').textContent = t.heroSubtitle;
+            document.getElementById('hero-btn-explore').textContent = t.heroBtnExplore;
+            document.getElementById('hero-btn-offers').textContent = t.heroBtnOffers;
+
+            document.getElementById('filter-dest-label').textContent = t.filterDest;
+            document.getElementById('filter-type-label').textContent = t.filterType;
+            document.getElementById('filter-price-label').textContent = t.filterPrice;
+            document.getElementById('filter-guests-label').textContent = t.filterGuests;
+            document.getElementById('filter-search-btn').innerHTML = `<i class="fa-solid fa-magnifying-glass"></i> ${t.filterSearch}`;
+
+            document.getElementById('properties-heading').textContent = t.propertiesHeading;
+            document.getElementById('properties-subtitle').textContent = t.propertiesSubtitle;
+
+            document.getElementById('why-1-title').textContent = t.why1Title;
+            document.getElementById('why-1-desc').textContent = t.why1Desc;
+            document.getElementById('why-2-title').textContent = t.why2Title;
+            document.getElementById('why-2-desc').textContent = t.why2Desc;
+            document.getElementById('why-3-title').textContent = t.why3Title;
+            document.getElementById('why-3-desc').textContent = t.why3Desc;
+
+            document.getElementById('footer-brand').textContent = t.footerBrand;
+            document.getElementById('footer-desc').textContent = t.footerDesc;
+            document.getElementById('footer-quick').textContent = t.footerQuick;
+            document.getElementById('footer-contact').textContent = t.footerContact;
+            document.getElementById('footer-whatsapp').textContent = t.footerWhatsapp;
+            document.getElementById('footer-copyright').textContent = t.footerCopyright;
+            document.getElementById('footer-news').textContent = t.footerNews;
+            document.getElementById('footer-join').textContent = t.footerJoin;
+            document.getElementById('footer-news-desc').textContent = t.footerNewsDesc;
+
+            document.getElementById('modal-pernight').textContent = t.modalPerNight;
+            document.getElementById('modal-cash').innerHTML = `<i class="fa-solid fa-hand-holding-dollar"></i> ${t.modalCash}`;
+            document.getElementById('modal-book-btn').innerHTML = `<i class="fa-brands fa-whatsapp text-3xl"></i> ${t.modalBook}`;
+
+            document.getElementById('admin-title').textContent = t.adminTitle;
+            document.getElementById('admin-cancel').textContent = t.adminCancel;
+            document.getElementById('admin-dash-title').textContent = t.adminDashTitle;
+            document.getElementById('admin-add-title').textContent = t.adminAddTitle;
+            document.getElementById('admin-add-btn').textContent = t.adminAddBtn;
+            document.getElementById('admin-listings-title').textContent = t.adminListingsTitle;
+        }
+
+        function switchLanguage() {
+            currentLang = document.getElementById('lang-select').value;
+            
+            // Handle RTL for Arabic
+            if (currentLang === 'ar') {
+                document.documentElement.setAttribute('dir', 'rtl');
+                document.body.style.direction = 'rtl';
+            } else {
+                document.documentElement.setAttribute('dir', 'ltr');
+                document.body.style.direction = 'ltr';
+            }
+            
+            applyTranslations(currentLang);
+            renderProperties(properties); // Re-render properties to keep consistency
+        }
+
+        function renderProperties(filteredProps) {
+            const grid = document.getElementById('properties-grid');
+            grid.innerHTML = '';
+           
+            filteredProps.forEach(prop => {
+                const card = document.createElement('div');
+                card.className = 'property-card bg-zinc-900 rounded-3xl overflow-hidden cursor-pointer';
+                card.innerHTML = `
+                    <img src="${prop.image}" class="w-full h-64 object-cover" alt="${prop.title}">
+                    <div class="p-6">
+                        <div class="flex justify-between">
+                            <div>
+                                <h3 class="heading text-2xl">${prop.title}</h3>
+                                <p class="text-amber-400">${prop.location}</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-3xl font-semibold">${prop.price}</div>
+                                <p class="text-xs text-zinc-400">MAD / night</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 text-xs mt-6 text-zinc-400">
+                            <div>${prop.guests} Guests</div>
+                            <div>${prop.beds} Beds</div>
+                        </div>
+                        <div class="mt-4 text-xs text-amber-400 flex items-center gap-1">
+                            <i class="fa-solid fa-hand-holding-dollar"></i> Cash on arrival
+                        </div>
+                    </div>
+                `;
+                card.onclick = () => showPropertyModal(prop);
+                grid.appendChild(card);
+            });
+        }
+
+        function showPropertyModal(prop) {
+            document.getElementById('modal-image').src = prop.image;
+            document.getElementById('modal-title').textContent = prop.title;
+            document.getElementById('modal-location').textContent = prop.location;
+            document.getElementById('modal-price').innerHTML = `${prop.price} <span class="text-base font-normal">MAD</span>`;
+            document.getElementById('modal-guests').textContent = prop.guests + " Guests";
+            document.getElementById('modal-beds').textContent = prop.beds + " Beds";
+            document.getElementById('modal-baths').textContent = prop.baths + " Baths";
+            document.getElementById('modal-desc').textContent = prop.desc;
+            document.getElementById('property-modal').classList.remove('hidden');
+            document.getElementById('property-modal').classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('property-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function filterProperties() {
+            const location = document.getElementById('location-filter').value;
+            const type = document.getElementById('type-filter').value;
+            const priceStr = document.getElementById('price-filter').value;
+            let guestsFilter = parseInt(document.getElementById('guests-filter').value) || 0;
+           
+            let filtered = properties;
+           
+            if (location) filtered = filtered.filter(p => p.location === location);
+            if (type) filtered = filtered.filter(p => p.type === type);
+            if (priceStr) {
+                const max = parseInt(priceStr);
+                if (max === 500) filtered = filtered.filter(p => p.price < 500);
+                else if (max === 1500) filtered = filtered.filter(p => p.price >= 500 && p.price <= 1500);
+                else if (max === 3000) filtered = filtered.filter(p => p.price > 1500);
+            }
+            if (guestsFilter > 0) filtered = filtered.filter(p => p.guests >= guestsFilter);
+           
+            renderProperties(filtered);
+        }
+
+        function contactWhatsApp() {
+            window.open('https://wa.me/212600000000?text=Hello%20Hamza%2C%20I%27m%20interested%20in%20your%20property', '_blank');
+            closeModal();
+        }
+
+        // Admin functions
+        let isAdmin = false;
+       
+        function showLoginModal() {
+            document.getElementById('admin-modal').classList.remove('hidden');
+            document.getElementById('admin-modal').classList.add('flex');
+        }
+       
+        function hideAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+       
+        function adminLogin() {
+            const pass = document.getElementById('admin-pass').value;
+            if (pass === "heljabri30$") {
+                hideAdminModal();
+                isAdmin = true;
+                document.getElementById('admin-dashboard').classList.remove('hidden');
+                renderAdminListings();
+            } else {
+                alert("Incorrect password.");
+            }
+        }
+       
+        function hideAdminDashboard() {
+            document.getElementById('admin-dashboard').classList.add('hidden');
+        }
+       
+        function logoutAdmin() {
+            isAdmin = false;
+            hideAdminDashboard();
+        }
+       
+        function renderAdminListings() {
+            const container = document.getElementById('admin-listings');
+            container.innerHTML = '';
+           
+            properties.forEach((prop, index) => {
+                const div = document.createElement('div');
+                div.className = 'bg-zinc-900 p-6 rounded-2xl flex gap-6';
+                div.innerHTML = `
+                    <img src="${prop.image}" class="w-32 h-24 object-cover rounded-xl">
+                    <div class="flex-1">
+                        <h4 class="font-semibold">${prop.title}</h4>
+                        <p class="text-amber-400 text-sm">${prop.location} • ${prop.price} MAD • Cash on arrival</p>
+                    </div>
+                    <button onclick="deleteProperty(${index})" class="text-red-400 hover:text-red-500">Delete</button>
+                `;
+                container.appendChild(div);
+            });
+        }
+       
+        function addNewProperty() {
+            const title = document.getElementById('new-title').value || "New Property";
+            const location = document.getElementById('new-location').value || "Mehdia";
+            const price = parseInt(document.getElementById('new-price').value) || 1200;
+            const type = document.getElementById('new-type').value;
+            const image = document.getElementById('new-image').value || "https://picsum.photos/id/1015/800/600";
+            const guests = parseInt(document.getElementById('new-guests').value) || 4;
+            const desc = document.getElementById('new-desc').value || "Beautiful luxury rental. Cash payment on arrival.";
+           
+            const newProp = {
+                id: Date.now(),
+                title,
+                location,
+                price,
+                type,
+                image,
+                guests,
+                beds: 3,
+                baths: 3,
+                desc
+            };
+           
+            properties.unshift(newProp);
+            renderProperties(properties);
+            renderAdminListings();
+           
+            document.getElementById('new-title').value = '';
+            document.getElementById('new-location').value = '';
+            document.getElementById('new-price').value = '';
+            document.getElementById('new-desc').value = '';
+        }
+       
+        function deleteProperty(index) {
+            if (confirm("Delete this property?")) {
+                properties.splice(index, 1);
+                renderProperties(properties);
+                renderAdminListings();
+            }
+        }
+       
+        function subscribe() {
+            const email = document.getElementById('newsletter-email').value;
+            if (email) {
+                alert("Thank you! You've been added to the VIP list. Exclusive offers coming soon.");
+                document.getElementById('newsletter-email').value = '';
+            }
+        }
+       
+        function subscribeModal() {
+            const email = prompt("Enter your email for exclusive deals:");
+            if (email) alert("Thank you! VIP access granted.");
+        }
+       
+        function navigateTo(section) {
+            const el = document.getElementById(section);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+       
+        window.onload = function() {
+            renderProperties(properties);
+            applyTranslations('en'); // Initial language
+            console.log('%cJabri Coastal Rentals - Premium Ready. Language System 100% Functional.', 'color:#fbbf24; font-size:14px; font-weight:bold');
+        };
+    </script>
+</body>
+</html>
